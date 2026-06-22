@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آرکان — روان‌درمانی تحلیلی</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── HERO ─────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: var(--gap-lg) clamp(1.5rem, 8vw, 7vw);
+      position: relative;
+      border-bottom: 1px solid var(--rule);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: 'ψ';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(18rem, 40vw, 36rem);
+      color: rgba(255,255,255,0.025);
+      font-family: var(--display);
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+    }
+    .hero-eyebrow {
+      font-family: var(--ui);
+      font-size: .68rem;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(3rem, 7vw, 7rem);
+      font-weight: 400;
+      line-height: 1.07;
+      color: var(--ivory);
+      max-width: 16ch;
+      margin-bottom: 3rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--pale);
+    }
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+      padding-top: 3rem;
+      border-top: 1px solid var(--rule);
+    }
+    .hero-intro {
+      font-family: var(--body);
+      font-size: 1rem;
+      color: var(--pale);
+      line-height: 1.9;
+      max-width: 50ch;
+    }
+    .hero-nav-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+    }
+    .hero-nav-item {
+      background: var(--void);
+      padding: 1.4rem 1.6rem;
+      transition: background .25s;
+      cursor: pointer;
+    }
+    .hero-nav-item:hover { background: var(--surface); }
+    .hero-nav-item a { display: block; }
+    .hero-nav-item .hn-label {
+      font-family: var(--ui);
+      font-size: .62rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .5rem;
+    }
+    .hero-nav-item .hn-title {
+      font-family: var(--display);
+      font-size: .95rem;
+      color: var(--ghost);
+    }
+
+    /* ── EPIGRAPH ─────────────────────────────────────────── */
+    .epigraph-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--rule);
+    }
+    .epigraph-text {
+      padding: var(--gap-lg) clamp(1.5rem, 8vw, 7vw);
+      border-left: 1px solid var(--rule);
+    }
+    .epigraph-text blockquote {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      color: var(--ivory);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+    .epigraph-meta {
+      font-family: var(--ui);
+      font-size: .7rem;
+      letter-spacing: .14em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .epigraph-body {
+      padding: var(--gap-lg) clamp(1.5rem, 8vw, 7vw);
+    }
+    .epigraph-body p {
+      font-family: var(--body);
+      color: var(--pale);
+      font-size: .97rem;
+      line-height: 1.95;
+      margin-bottom: 1.4rem;
+      max-width: 52ch;
+    }
+
+    /* ── THREE PILLARS ───────────────────────────────────── */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--rule);
+    }
+    .pillar {
+      padding: var(--gap-md) clamp(1.5rem, 4vw, 3.5rem);
+      border-left: 1px solid var(--rule);
+    }
+    .pillar:last-child { border-left: none; }
+    .pillar-num {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 3.5rem;
+      color: var(--rule);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+    .pillar h3 {
+      font-family: var(--display);
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--ivory);
+      line-height: 1.35;
+      margin-bottom: 1rem;
+    }
+    .pillar p {
+      font-size: .9rem;
+      color: var(--mid);
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+    .pillar a {
+      font-family: var(--ui);
+      font-size: .68rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 2px;
+      transition: color .2s, border-color .2s;
+    }
+    .pillar a:hover { color: var(--ivory); border-color: var(--muted); }
+
+    /* ── FEATURED ARTICLE STRIP ──────────────────────────── */
+    .featured-strip {
+      border-bottom: 1px solid var(--rule);
+    }
+    .strip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: var(--gap-md) clamp(1.5rem, 8vw, 7vw);
+      padding-bottom: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .strip-header h2 {
+      font-family: var(--display);
+      font-size: clamp(1.2rem, 2.5vw, 2rem);
+      font-weight: 400;
+      color: var(--ivory);
+    }
+    .strip-articles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .strip-card {
+      padding: 2.5rem clamp(1.5rem, 3vw, 2.5rem);
+      border-left: 1px solid var(--rule);
+      transition: background .25s;
+    }
+    .strip-card:last-child { border-left: none; }
+    .strip-card:hover { background: var(--surface); }
+    .strip-card .tag {
+      font-family: var(--ui);
+      font-size: .62rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .strip-card h3 {
+      font-family: var(--display);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--ghost);
+      line-height: 1.4;
+      margin-bottom: .9rem;
+    }
+    .strip-card p {
+      font-size: .86rem;
+      color: var(--mid);
+      line-height: 1.85;
+      margin-bottom: 1.5rem;
+    }
+    .strip-card a {
+      font-family: var(--ui);
+      font-size: .65rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color .2s;
+    }
+    .strip-card a:hover { color: var(--ivory); }
+
+    /* ── CLOSING STATEMENT ───────────────────────────────── */
+    .closing {
+      padding: var(--gap-lg) clamp(1.5rem, 8vw, 7vw);
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .closing h2 {
+      font-family: var(--display);
+      font-size: clamp(1.6rem, 3vw, 2.6rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--ivory);
+      line-height: 1.4;
+      margin-bottom: 2rem;
+    }
+    .closing p {
+      font-size: .96rem;
+      color: var(--mid);
+      max-width: 55ch;
+      margin: 0 auto 1.4rem;
+      line-height: 1.95;
+    }
+
+    @media (max-width: 900px) {
+      .hero-bottom { grid-template-columns: 1fr; }
+      .epigraph-section { grid-template-columns: 1fr; }
+      .epigraph-text { border-left: none; border-top: 1px solid var(--rule); }
+      .pillars { grid-template-columns: 1fr; }
+      .pillar { border-left: none; border-top: 1px solid var(--rule); }
+      .strip-articles { grid-template-columns: 1fr; }
+      .strip-card { border-left: none; border-top: 1px solid var(--rule); }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo"><em>آرکان</em> روان‌درمانی تحلیلی</div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">خانه</a></li>
+    <li><a href="about.html">درباره رویکرد</a></li>
+    <li><a href="articles.html">مقالات</a></li>
+    <li><a href="services.html">خدمات</a></li>
+    <li><a href="contact.html">تماس</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">روان‌درمانی تحلیلی · رویکرد روان‌پویشی فرویدی</div>
+  <h1>ناخودآگاه<br>سخن می‌گوید؛<br><em>آیا گوش<br>می‌دهیم؟</em></h1>
+  <div class="hero-bottom">
+    <p class="hero-intro">
+      روانکاوی نه درمانی آنی است و نه تسکینی گذرا.
+      کاوشی است درون لایه‌های پنهان روان — جایی که افسردگی،
+      اضطراب و بی‌اراده‌گی نه دشمن، بلکه پیام‌آوران
+      تعارض‌های فراموش‌شده‌اند. این فضا برای کسی است
+      که حاضر است با خود مواجه شود.
+    </p>
+    <div class="hero-nav-grid">
+      <div class="hero-nav-item">
+        <a href="about.html">
+          <div class="hn-label">بیشتر بخوانید</div>
+          <div class="hn-title">فلسفه درمان</div>
+        </a>
+      </div>
+      <div class="hero-nav-item">
+        <a href="articles.html">
+          <div class="hn-label">کتابخانه تحلیلی</div>
+          <div class="hn-title">مقالات</div>
+        </a>
+      </div>
+      <div class="hero-nav-item">
+        <a href="services.html">
+          <div class="hn-label">حوزه‌های کار</div>
+          <div class="hn-title">خدمات</div>
+        </a>
+      </div>
+      <div class="hero-nav-item">
+        <a href="contact.html">
+          <div class="hn-label">آغاز کاوش</div>
+          <div class="hn-title">تماس</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EPIGRAPH -->
+<div class="epigraph-section">
+  <div class="epigraph-body">
+    <span class="eyebrow">بنیاد نظری</span>
+    <p>
+      زیگموند فروید در سال ۱۸۹۵ با انتشار «مطالعاتی درباره هیستری»
+      دری را گشود که دیگر بسته نشد: انسان موجودی نیست که
+      خودش را کاملاً بشناسد. انگیزه‌ها، ترس‌ها، عشق‌ها و نفرت‌هایش
+      عمدتاً از ساحتی سر می‌زنند که فروید آن را «ناخودآگاه» نامید.
+    </p>
+    <p>
+      این کشف — که بخش عظیمی از آنچه ما هستیم،
+      از دید خودِ ما پنهان است — نه تحقیر آدمی،
+      بلکه دعوتی به کاوش است. روانکاوی از این جا آغاز می‌شود:
+      پذیرفتن که نمی‌دانیم و کنجکاو بودن نسبت به همین ندانستن.
+    </p>
+    <p>
+      یک قرن پس از فروید، نظریه‌پردازانی چون ملانی کلاین،
+      دونالد وینیکات، ژاک لاکان و هاینز کوهوت این مسیر را
+      گسترش دادند. اما پرسش اصلی همان است:
+      آنچه پنهان مانده، چه می‌گوید؟
+    </p>
+  </div>
+  <div class="epigraph-text">
+    <blockquote>
+      «جایی که اِد بود، من باید باشم.
+      همین است کار فرهنگ —
+      همچون آبادانی دریاچه زوایدر.»
+    </blockquote>
+    <div class="epigraph-meta">— زیگموند فروید · «من و نهاد» · ۱۹۲۳</div>
+  </div>
+</div>
+
+<!-- THREE PILLARS -->
+<div class="pillars">
+  <div class="pillar">
+    <div class="pillar-num">I.</div>
+    <h3>روانکاوی: مواجهه با ناخودآگاه</h3>
+    <p>
+      روانکاوی فرض می‌کند بخش عظیمی از انگیزه‌ها،
+      ترس‌ها و الگوهای رفتاری ما خارج از آگاهی فعال
+      شکل می‌گیرند. نشانه‌ها — افسردگی، اضطراب، وسواس —
+      پیام‌هایی هستند از لایه‌ای که صدایش را نمی‌شنویم.
+      درمان، روشنایی بردن به این تاریکی است.
+    </p>
+    <a href="about.html">درباره رویکرد ←</a>
+  </div>
+  <div class="pillar">
+    <div class="pillar-num">II.</div>
+    <h3>افسردگی: فروپاشی اراده یا پیام ناخودآگاه؟</h3>
+    <p>
+      در نگاه روانکاوانه، افسردگی اغلب بازتاب خشمی است
+      که به درون برگشته — یا سوگواری‌ای ناتمام برای
+      چیزی که هرگز به طور کامل از دست دادنش پذیرفته نشده.
+      اراده ضعیف نشده؛ اراده در خدمت تنبیه خود قرار گرفته.
+    </p>
+    <a href="article-depression.html">مقاله افسردگی ←</a>
+  </div>
+  <div class="pillar">
+    <div class="pillar-num">III.</div>
+    <h3>اضطراب: بازگشت تعارض‌های سرکوب‌شده</h3>
+    <p>
+      اضطراب در نظریه فرویدی هشدار «من» است در برابر
+      تهدیدی که از درون می‌آید — نه از بیرون. محتوایی
+      که سرکوب شده، دارد به سطح آگاهی نزدیک می‌شود.
+      مکانیسم‌های دفاعی برای خاموش کردن این هشدار شکل می‌گیرند.
+    </p>
+    <a href="article-anxiety.html">مقاله اضطراب ←</a>
+  </div>
+</div>
+
+<!-- FEATURED ARTICLES -->
+<div class="featured-strip">
+  <div class="strip-header">
+    <span class="eyebrow" style="margin:0">آخرین مقالات</span>
+    <h2>کاوش در لایه‌های پنهان روان</h2>
+    <a href="articles.html" class="btn btn-ghost">همه مقالات ←</a>
+  </div>
+  <div class="strip-articles">
+    <div class="strip-card">
+      <div class="tag">سوپراِگو · اراده</div>
+      <h3>وقتی سوپراِگو اراده را به زنجیر می‌کشد</h3>
+      <p>چرا برخی افراد با وجود استعداد هرگز نمی‌توانند
+         به خود اجازه موفق شدن بدهند؟ پاسخ در صدای فرامنی نهفته
+         که از کودکی درونی شده.</p>
+      <a href="article-will.html">ادامه مقاله ←</a>
+    </div>
+    <div class="strip-card">
+      <div class="tag">افسردگی · روانکاوی</div>
+      <h3>افسردگی: خشمی که به درون برگشته</h3>
+      <p>فروید در «عزاداری و مالیخولیا» نشان داد که افسردگی
+         اغلب بازتاب از دست دادنی ناهشیار است؛ نه مرگ یک عزیز،
+         بلکه فروپاشی تصویری ایده‌آل.</p>
+      <a href="article-depression.html">ادامه مقاله ←</a>
+    </div>
+    <div class="strip-card">
+      <div class="tag">اضطراب · مکانیسم دفاعی</div>
+      <h3>اضطراب: دفاع یا حقیقت؟</h3>
+      <p>اضطراب همیشه یک خطای شناختی نیست. گاهی هشداری است
+         که روان برای حفاظت از خود در برابر محتوایی
+         سرکوب‌شده صادر می‌کند.</p>
+      <a href="article-anxiety.html">ادامه مقاله ←</a>
+    </div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <span class="ornament">— ψ —</span>
+  <h2>«درمان آنجا آغاز می‌شود که<br>سکوت شکسته می‌شود.»</h2>
+  <p>
+    اگر الگوهایی در زندگی‌تان هست که بارها تکرار می‌شوند،
+    اگر احساس می‌کنید چیزی در اعماق روانتان صدایتان می‌زند
+    و نمی‌دانید چیست — شاید وقت کاوش رسیده.
+  </p>
+  <a href="contact.html" class="btn" style="margin-top:1.5rem">آغاز گفتگو</a>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">آرکان — روان‌درمانی تحلیلی</div>
+  <div class="footer-center">رویکرد روان‌پویشی · پاوه · کرمانشاه</div>
+  <ul class="footer-links">
+    <li><a href="about.html">درباره</a></li>
+    <li><a href="articles.html">مقالات</a></li>
+    <li><a href="contact.html">تماس</a></li>
+  </ul>
+</footer>
+
+</div>
+</body>
+</html>
